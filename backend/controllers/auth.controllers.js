@@ -7,7 +7,7 @@ export const signUp = async (req, res) => {
     try {
         const { fullName, email, password, mobile, role } = req.body
         let user = await User.findOne({ email })
-        if (!fullName || !email || !password ||  !mobile){
+        if (!fullName || !email || !password || !mobile) {
             return res.status(400).json({ message: "All Fields are required." })
         }
         if (user) {
@@ -19,11 +19,11 @@ export const signUp = async (req, res) => {
         if (mobile.length < 10) {
             return res.status(400).json({ message: "mobile no must be at least 10 digits." })
         }
-        if (!fullName || !email || !password ||  !mobile){
+        if (!fullName || !email || !password || !mobile) {
             return res.status(400).json({ message: "Fill all fields." })
         }
 
-        
+
 
         const hashedPassword = await bcrypt.hash(password, 10)
         user = await User.create({
@@ -54,12 +54,12 @@ export const signIn = async (req, res) => {
         const { email, password } = req.body
         const user = await User.findOne({ email })
 
-        if(!email || !password ){
+        if (!email || !password) {
             return res.status(400).json({ message: "Either Email or Password is Empty" })
         }
         if (!user) {
             return res.status(400).json({ message: "User does not exist." })
-        }
+        }       
 
         const isMatch = await bcrypt.compare(password, user.password)
         if (!isMatch) {
@@ -77,7 +77,12 @@ export const signIn = async (req, res) => {
         return res.status(200).json(user)
 
     } catch (error) {
-        return res.status(500).json(`sign In error ${error}`)
+        console.error("SIGNIN ERROR:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: error.message
+        });
     }
 }
 
