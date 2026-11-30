@@ -528,24 +528,84 @@ export const getOrderById = async (req, res) => {
     }
 }
 
+// export const sendDeliveryOtp = async (req, res) => {
+//     try {
+//         const { orderId, shopOrderId } = req.body
+//         const order = await Order.findById(orderId).populate("user")
+//         const shopOrder = order.shopOrders.id(shopOrderId)
+//         if (!order || !shopOrder) {
+//             return res.status(400).json({ message: "enter valid order/shopOrderid" })
+//         }
+//         const otp = Math.floor(1000 + Math.random() * 9000).toString()
+//         shopOrder.deliveryOtp = otp
+//         shopOrder.otpExpires = Date.now() + 5 * 60 * 1000
+//         await order.save()
+//         await sendDeliveryOtpMail(order.user, otp)
+//         return res.status(200).json({ message: `Otp sent Successfuly to ${order?.user?.fullName}` })
+//     } catch (error) {
+//         return res.status(500).json({ message: `delivery otp error ${error}` })
+//     }
+// }
+
+
 export const sendDeliveryOtp = async (req, res) => {
     try {
-        const { orderId, shopOrderId } = req.body
-        const order = await Order.findById(orderId).populate("user")
-        const shopOrder = order.shopOrders.id(shopOrderId)
-        if (!order || !shopOrder) {
-            return res.status(400).json({ message: "enter valid order/shopOrderid" })
+        console.log("STEP 1: Send delivery OTP controller reached");
+
+        const { orderId, shopOrderId } = req.body;
+
+        console.log("STEP 2: Received order IDs");
+
+        const order = await Order.findById(orderId).populate("user");
+
+        if (!order) {
+            console.log("ERROR: Order not found");
+            return res.status(404).json({
+                message: "Order not found"
+            });
         }
-        const otp = Math.floor(1000 + Math.random() * 9000).toString()
-        shopOrder.deliveryOtp = otp
-        shopOrder.otpExpires = Date.now() + 5 * 60 * 1000
-        await order.save()
-        await sendDeliveryOtpMail(order.user, otp)
-        return res.status(200).json({ message: `Otp sent Successfuly to ${order?.user?.fullName}` })
+
+        console.log("STEP 3: Order fetched successfully");
+
+        const shopOrder = order.shopOrders.id(shopOrderId);
+
+        if (!shopOrder) {
+            console.log("ERROR: Shop order not found");
+            return res.status(404).json({
+                message: "Shop order not found"
+            });
+        }
+
+        console.log("STEP 4: Shop order found");
+
+        const otp = Math.floor(1000 + Math.random() * 9000).toString();
+
+        shopOrder.deliveryOtp = otp;
+        shopOrder.otpExpires = Date.now() + 5 * 60 * 1000;
+
+        await order.save();
+
+        console.log("STEP 5: OTP saved in database");
+
+        console.log("STEP 6: Calling email function");
+
+        await sendDeliveryOtpMail(order.user, otp);
+
+        console.log("STEP 7: Email function completed");
+
+        return res.status(200).json({
+            message: `OTP sent successfully to ${order.user?.fullName}`
+        });
+
     } catch (error) {
-        return res.status(500).json({ message: `delivery otp error ${error}` })
+        console.error("SEND DELIVERY OTP ERROR:", error);
+
+        return res.status(500).json({
+            message: `Delivery OTP error: ${error.message}`
+        });
     }
-}
+};
+
 
 export const verifyDeliveryOtp = async (req, res) => {
     try {
