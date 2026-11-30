@@ -10,15 +10,15 @@ A full-stack food delivery platform built using the MERN stack, featuring role-b
 
 ### 1. Customer Dashboard
 
-![Customer Dashboard](./docs/screenshots/customer-dashboard.png)
+![Customer Dashboard](./frontend/src/assets/customer-dashboard.png)
 
 ### 2. Restaurant Owner Dashboard
 
-![Restaurant Owner Dashboard](./docs/screenshots/owner-dashboard.png)
+![Restaurant Owner Dashboard](./frontend//src/assets/owner-dashboard.png)
 
 ### 3. Live Order Tracking
 
-![Live Order Tracking](./docs/screenshots/order-tracking.png)
+![Live Order Tracking](./frontend/src/assets/order-tracking.png)
 
 ---
 
