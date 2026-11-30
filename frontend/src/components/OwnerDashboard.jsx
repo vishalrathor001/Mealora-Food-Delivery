@@ -8,10 +8,14 @@ import OwnerItemCard from './OwnerItemCard';
 import { ClipLoader } from "react-spinners"
 
 function OwnerDashboard() {
-  const { myShopData } = useSelector(state => state.owner)
+  const { myShopData, myShopLoading } = useSelector(state => state.owner)
   const navigate = useNavigate()
-  if (myShopData == undefined) {
-    return <div className="mt-20 text-center text-red-700"><ClipLoader size={80} color='white'/></div>
+  if (myShopLoading) {
+    return (
+      <div className="mt-20 flex justify-center">
+        <ClipLoader size={80} color="#ff4d2d" />
+      </div>
+    );
   }
 
   return (
