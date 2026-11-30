@@ -76,10 +76,17 @@ function DeliveryBoy() {
 
   const getCurrentOrder = async () => {
     try {
-      const result = await axios.get(`${serverUrl}/api/order/get-current-order`, { withCredentials: true })
-      setCurrentOrder(result.data)
+      const result = await axios.get(
+        `${serverUrl}/api/order/get-current-order`,
+        { withCredentials: true }
+      )
+
+      setCurrentOrder(result.data);
+      return true;
     } catch (error) {
-      console.log(error)
+      console.log("No active order found:", error.response?.data?.message);
+      setCurrentOrder(null);
+      return false;
     }
   }
 
@@ -177,11 +184,21 @@ function DeliveryBoy() {
 
 
   useEffect(() => {
-    if (!currentOrder) {
-      getAssignments();
-    }
-    handleTodayDeliveries();
-  }, [userData, currentOrder]);
+    if (!userData?._id || userData.role !== "deliveryBoy") return;
+
+    const loadDeliveryData = async () => {
+      const hasCurrentOrder = await getCurrentOrder();
+
+      if (!hasCurrentOrder) {
+        await getAssignments();
+      }
+
+      await handleTodayDeliveries();
+    };
+
+    loadDeliveryData();
+  }, [userData?._id]);
+  
   return (
     <div className='w-screen min-h-screen flex flex-col gap-5 items-center bg-[#fff9f6] overflow-y-auto'>
       <Nav />
@@ -226,7 +243,7 @@ function DeliveryBoy() {
                       <p className='text-xs text-gray-400'>{a.items.length} items | {a.subtotal}</p>
                     </div>
                     <button className='bg-orange-500 text-white px-4 py-1 rounded-lg text-sm hover:bg-orange-600' onClick={() => acceptOrder(a.assignmentId)}
-                     disabled={loadingId === a.assignmentId}>{loadingId === a.assignmentId ? "Accepting..." : "Accept"}</button>
+                      disabled={loadingId === a.assignmentId}>{loadingId === a.assignmentId ? "Accepting..." : "Accept"}</button>
 
                   </div>
                 ))
