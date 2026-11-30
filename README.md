@@ -191,12 +191,6 @@ Mealora/
 │   ├── package.json
 │   └── vite.config.js
 │
-├── docs/
-│   └── screenshots/
-│       ├── customer-dashboard.png
-│       ├── owner-dashboard.png
-│       └── order-tracking.png
-│
 └── README.md
 ```
 
@@ -466,7 +460,7 @@ Some planned improvements for Mealora include:
 
 **Vishal Kumar**
 
-- GitHub: [Your GitHub Profile](https://github.com/YOUR_GITHUB_USERNAME)
+- GitHub: [Your GitHub Profile](https://github.com/vishalrathor001)
 
 ---
 
