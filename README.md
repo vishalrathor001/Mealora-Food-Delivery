@@ -1,178 +1,157 @@
-# 🍽️ Mealora - Food Delivery Platform
+# Mealora - Food Delivery Platform
 
-A full-stack food delivery platform built using the MERN stack, featuring role-based dashboards, real-time order tracking, live delivery location updates, and secure online payments.
+A full-stack food delivery application built with the MERN stack. Mealora connects customers, restaurant owners, and delivery partners through role-based dashboards, online payments, real-time order updates, and delivery tracking.
 
-🌐 **Live Demo:** [Mealora](https://mealora-food-delivery.onrender.com/)
+## Live Application
 
----
+- Click here: https://mealora-food-delivery.onrender.com/
 
-## 📸 Screenshots
 
-### 1. Customer Dashboard
+## Screenshots
 
-![Customer Dashboard](./frontend/src/assets/customer-dashboard.png)
+The screenshots are stored in `frontend/docs/screenshots/`.
 
-### 2. Restaurant Owner Dashboard
+- Customer dashboard: `frontend/docs/screenshots/customer-dashboard.png`
+- Restaurant owner dashboard: `frontend/docs/screenshots/owner-dashboard.png`
+- Live order tracking: `frontend/docs/screenshots/order-tracking.png`
 
-![Restaurant Owner Dashboard](./frontend//src/assets/owner-dashboard.png)
+## Features
 
-### 3. Live Order Tracking
+### Customer
 
-![Live Order Tracking](./frontend/src/assets/order-tracking.png)
-
----
-
-## 🚀 Overview
-
-Mealora is a full-stack food delivery application designed to connect customers, restaurant owners, and delivery partners through a single platform.
-
-Customers can explore restaurants, browse food items, place orders, make payments, and track their deliveries. Restaurant owners can manage their restaurants, food menus, and incoming orders, while delivery partners can accept delivery assignments and update their live locations.
-
-The application uses Socket.IO for real-time communication, JWT for authentication, and Razorpay for online payment processing.
-
----
-
-## ✨ Features
-
-### 👤 Customer Features
-
-- User registration and login.
-- Google authentication.
-- Browse restaurants and food items based on city.
+- Register and sign in using email/password.
+- Sign in with Google through Firebase Authentication.
+- Browse restaurants and food items by city.
 - Search food items by name and category.
-- Filter food items by category.
-- Add food items to cart.
-- Manage delivery addresses using an interactive map.
-- Place orders using Cash on Delivery or online payment.
+- Browse restaurant menus and food categories.
+- Add items to the cart and update quantities.
+- Select a delivery address using an interactive map, address search, or current location.
+- Place Cash on Delivery (COD) or Razorpay online-payment orders.
 - View order history and order details.
-- Track delivery partners in real time.
+- Track delivery status and delivery partner location in real time.
 - Rate food items.
+- Reset a forgotten password using an email OTP.
 
-### 🏪 Restaurant Owner Features
+### Restaurant Owner
 
-- Dedicated restaurant owner dashboard.
-- Create and update restaurant details.
-- Add, edit, and delete food items.
-- Manage food categories and prices.
-- Receive new order notifications in real time.
-- View and update order preparation status.
+- Create and update a restaurant profile.
+- Add, edit, and delete menu items.
+- Set food categories, food type, prices, and images.
+- View incoming orders.
+- Update order preparation and delivery status.
+- Receive real-time order and delivery-partner assignment events.
 
-### 🛵 Delivery Partner Features
+### Delivery Partner
 
-- Dedicated delivery partner dashboard.
-- Receive available delivery assignments.
-- Accept delivery requests.
-- View current delivery information.
+- View available delivery assignments.
+- Accept a delivery assignment.
+- View the current delivery and customer address.
 - Share live location updates.
-- Navigate deliveries using an interactive map.
-- Verify deliveries using OTP.
-- View delivery statistics and earnings information.
+- View delivery statistics.
+- Complete delivery using an OTP sent to the customer's email.
 
-### ⚡ Additional Features
+### Platform
 
-- Role-based access for customers, restaurant owners, and delivery partners.
-- JWT-based authentication using HTTP-only cookies.
-- Password hashing using bcryptjs.
-- Real-time communication using Socket.IO.
-- Live delivery location updates using browser geolocation.
-- Online payment integration using Razorpay.
+- Role-based user experience for customers, owners, and delivery partners.
+- JWT authentication stored in HTTP-only cookies.
+- Password hashing with bcryptjs.
+- Real-time events using Socket.IO.
+- MongoDB persistence using Mongoose.
 - Image uploads using Cloudinary.
-- OTP-based password reset through email.
-- Responsive user interface.
-- Interactive maps using React Leaflet and Geoapify.
+- Razorpay payment processing and server-side payment status lookup.
+- Gmail API for password-reset and delivery-verification OTP emails.
+- Encrypted Gmail refresh-token storage in MongoDB.
+- Interactive maps using React Leaflet, Leaflet, Geoapify, and OpenStreetMap.
+- Responsive React interface styled with Tailwind CSS.
 
----
-
-## 🛠️ Tech Stack
+## Technology Stack
 
 ### Frontend
 
-- React.js 19
+- React 19
 - Vite
 - Tailwind CSS 4
-- Redux Toolkit
-- React Router DOM
+- Redux Toolkit and React Redux
+- React Router
 - Axios
+- Firebase Authentication
 - Socket.IO Client
-- React Leaflet
-- Leaflet
+- React Leaflet and Leaflet
 - Recharts
 - React Icons
-- Firebase Authentication
+- React Spinners
 
 ### Backend
 
 - Node.js
-- Express.js 5
-- MongoDB
-- Mongoose
+- Express 5
+- MongoDB and Mongoose
 - Socket.IO
 - JSON Web Token (JWT)
 - bcryptjs
 - Multer
 - Cloudinary
-- Nodemailer
-- Razorpay
-- Cookie Parser
+- Google APIs (`googleapis`) for Gmail API access
+- Razorpay SDK
+- cookie-parser
 - CORS
+- dotenv
 
 ### External Services
 
-- MongoDB Atlas
-- Razorpay
-- Cloudinary
+- MongoDB Atlas (or another MongoDB deployment)
 - Firebase Authentication
+- Cloudinary
+- Razorpay
+- Google Cloud Gmail API / OAuth 2.0
 - Geoapify
-- OpenStreetMap
+- OpenStreetMap tile service
+- Render hosting
 
----
-
-## 📂 Project Structure
+## Project Structure
 
 ```text
 Mealora/
-│
 ├── backend/
 │   ├── config/
 │   │   └── db.js
-│   │
 │   ├── controllers/
 │   │   ├── auth.controllers.js
 │   │   ├── item.controllers.js
 │   │   ├── order.controllers.js
 │   │   ├── shop.controllers.js
 │   │   └── user.controllers.js
-│   │
 │   ├── middlewares/
 │   │   ├── isAuth.js
 │   │   └── multer.js
-│   │
 │   ├── models/
 │   │   ├── deliveryAssignment.model.js
+│   │   ├── gmailToken.model.js
 │   │   ├── item.model.js
 │   │   ├── order.model.js
 │   │   ├── rating.model.js
 │   │   ├── shop.model.js
 │   │   └── user.model.js
-│   │
+│   ├── public/
 │   ├── routes/
 │   │   ├── auth.routes.js
+│   │   ├── email.routes.js
 │   │   ├── item.routes.js
 │   │   ├── order.routes.js
 │   │   ├── shop.routes.js
 │   │   └── user.routes.js
-│   │
 │   ├── utils/
 │   │   ├── cloudinary.js
+│   │   ├── gmail.js
 │   │   ├── mail.js
 │   │   └── token.js
-│   │
-│   ├── public/
 │   ├── socketHandler.js
 │   ├── index.js
-│   └── package.json
-│
+│   ├── package.json
+│   └── package-lock.json
 ├── frontend/
+│   ├── docs/
+│   │   └── screenshots/
 │   ├── public/
 │   ├── src/
 │   │   ├── assets/
@@ -185,69 +164,45 @@ Mealora/
 │   │   ├── index.css
 │   │   ├── main.jsx
 │   │   └── socket.js
-│   │
+│   ├── eslint.config.js
 │   ├── firebase.js
 │   ├── index.html
 │   ├── package.json
+│   ├── package-lock.json
 │   └── vite.config.js
-│
 └── README.md
 ```
 
----
+## Prerequisites
 
-## ⚙️ Installation and Setup
-
-Follow these steps to run Mealora locally.
-
-### Prerequisites
-
-Make sure you have the following installed:
-
-- Node.js (18 or later)
+- Node.js (use a current supported LTS release)
 - npm
-- MongoDB Atlas account or local MongoDB installation
+- MongoDB database (MongoDB Atlas is suitable)
 - Git
+- Accounts/API credentials for Firebase, Geoapify, Cloudinary, Razorpay, and Google Cloud Gmail API
 
-You will also need API credentials for the external services used by the application.
+## Local Installation
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone <YOUR_GITHUB_REPOSITORY_URL>
-```
-
-Navigate into the project directory:
-
-```bash
 cd Mealora
 ```
 
-### 2. Backend Setup
-
-Navigate to the backend directory:
+### 2. Configure and start the backend
 
 ```bash
 cd backend
-```
-
-Install dependencies:
-
-```bash
 npm install
 ```
 
-Create a `.env` file inside the `backend` directory:
+Create `backend/.env` with the following variables. Replace the placeholder values with your own credentials; do not commit this file.
 
 ```env
 PORT=5000
-
 MONGODB_URL=your_mongodb_connection_string
-
-JWT_SECRET=your_jwt_secret
-
-EMAIL=your_email_address
-PASS=your_email_app_password
+JWT_SECRET=your_long_random_jwt_secret
 
 CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
@@ -255,223 +210,212 @@ CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 
 RAZORPAY_KEY_ID=your_razorpay_key_id
 RAZORPAY_KEY_SECRET=your_razorpay_key_secret
+
+GMAIL_CLIENT_ID=your_google_oauth_client_id
+GMAIL_CLIENT_SECRET=your_google_oauth_client_secret
+GMAIL_REDIRECT_URI=http://localhost:5000/api/email/oauth2callback
+GMAIL_REFRESH_TOKEN=your_initial_google_refresh_token
+GMAIL_TOKEN_ENCRYPTION_KEY=your_private_encryption_secret
+GMAIL_OAUTH_ADMIN_USERNAME=your_private_admin_username
+GMAIL_OAUTH_ADMIN_PASSWORD=your_private_admin_password
 ```
 
-Start the backend development server:
+Start the backend:
 
 ```bash
 npm run dev
 ```
 
-The backend will run at:
+The local backend default is `http://localhost:5000`.
 
-```text
-http://localhost:5000
-```
+### 3. Configure and start the frontend
 
-### 3. Frontend Setup
-
-Open another terminal and navigate to the frontend directory:
+Open another terminal:
 
 ```bash
 cd frontend
-```
-
-Install dependencies:
-
-```bash
 npm install
 ```
 
-Create a `.env` file inside the `frontend` directory:
+Create `frontend/.env`:
 
 ```env
-VITE_FIREBASE_APIKEY=your_firebase_api_key
-
+VITE_FIREBASE_APIKEY=your_firebase_web_api_key
 VITE_GEOAPIKEY=your_geoapify_api_key
-
 VITE_RAZORPAY_KEY_ID=your_razorpay_key_id
 ```
 
-Start the frontend development server:
+Start the frontend:
 
 ```bash
 npm run dev
 ```
 
-The frontend will run at:
+Vite normally serves the application at `http://localhost:5173`.
+
+### 4. Configure local backend URLs and CORS
+
+The current frontend source uses the deployed backend URL directly in:
+
+- `frontend/src/App.jsx` (`serverUrl`)
+- `frontend/src/socket.js` (Socket.IO connection URL)
+
+For local development, change both to `http://localhost:5000`. The backend's Express CORS and Socket.IO CORS allowlist in `backend/index.js` must also include `http://localhost:5173` (it is currently included).
+
+### 5. Configure Google OAuth for Gmail
+
+The backend Gmail authorization flow uses the redirect URI configured by `GMAIL_REDIRECT_URI`.
+
+For local development, add this exact redirect URI to the Google Cloud OAuth client's authorized redirect URIs:
 
 ```text
-http://localhost:5173
+http://localhost:5000/api/email/oauth2callback
 ```
 
-### 4. Configure Application URLs
-
-For local development, update the backend URL in:
-
-- `frontend/src/App.jsx`
-- `frontend/src/socket.js`
-
-Set the backend URL to:
+The Gmail API must be enabled in the Google Cloud project, and the OAuth consent configuration must include the Gmail send scope used by the application:
 
 ```text
-http://localhost:5000
+https://www.googleapis.com/auth/gmail.send
 ```
 
-Also ensure that the backend CORS and Socket.IO configurations allow the frontend origin:
+The initial `GMAIL_REFRESH_TOKEN` is used only when no encrypted Gmail token has yet been saved in MongoDB. After authorization, the application stores the refresh token encrypted in the `GmailToken` collection. Keep `GMAIL_TOKEN_ENCRYPTION_KEY` unchanged and backed up: changing it prevents the application from decrypting the stored token.
+
+**Google OAuth testing-mode limitation:** If the OAuth consent screen is External and remains in Testing with Gmail scopes, Google refresh tokens can expire after seven days. Reauthorize using the protected endpoint when required:
 
 ```text
-http://localhost:5173
+http://localhost:5000/api/email/oauth
 ```
 
-**Note:** The frontend currently uses the deployed backend URL by default. Update it for local development if required.
+For the deployed application, use:
 
----
+```text
+https://mealora-backend.onrender.com/api/email/oauth
+```
 
-## 🔐 Environment Variables
+The endpoint is protected by HTTP Basic Authentication using `GMAIL_OAUTH_ADMIN_USERNAME` and `GMAIL_OAUTH_ADMIN_PASSWORD`. Do not share these credentials.
 
-Mealora requires API credentials and service configurations to work correctly.
+## Environment Variables Reference
 
-### Backend Environment Variables
+### Backend
 
-| Variable | Description |
+| Variable | Purpose |
 |---|---|
-| `PORT` | Backend server port |
+| `PORT` | HTTP server port; defaults to `5000` locally |
 | `MONGODB_URL` | MongoDB connection string |
-| `JWT_SECRET` | Secret used to sign JWT tokens |
-| `EMAIL` | Email address used for sending OTPs |
-| `PASS` | Email app password |
-| `CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name |
+| `JWT_SECRET` | Signs and verifies authentication JWTs |
+| `CLOUDINARY_CLOUD_NAME` | Cloudinary account name |
 | `CLOUDINARY_API_KEY` | Cloudinary API key |
 | `CLOUDINARY_API_SECRET` | Cloudinary API secret |
-| `RAZORPAY_KEY_ID` | Razorpay backend key ID |
-| `RAZORPAY_KEY_SECRET` | Razorpay backend secret |
+| `RAZORPAY_KEY_ID` | Razorpay server key ID |
+| `RAZORPAY_KEY_SECRET` | Razorpay server secret |
+| `GMAIL_CLIENT_ID` | Google OAuth client ID |
+| `GMAIL_CLIENT_SECRET` | Google OAuth client secret |
+| `GMAIL_REDIRECT_URI` | OAuth callback URL |
+| `GMAIL_REFRESH_TOKEN` | Initial/fallback Gmail refresh token used for first database migration |
+| `GMAIL_TOKEN_ENCRYPTION_KEY` | Secret used to derive the AES-256-GCM encryption key for the stored Gmail refresh token |
+| `GMAIL_OAUTH_ADMIN_USERNAME` | Username protecting the Gmail authorization endpoint |
+| `GMAIL_OAUTH_ADMIN_PASSWORD` | Password protecting the Gmail authorization endpoint |
 
-### Frontend Environment Variables
+### Frontend
 
-| Variable | Description |
+| Variable | Purpose |
 |---|---|
-| `VITE_FIREBASE_APIKEY` | Firebase API key |
-| `VITE_GEOAPIKEY` | Geoapify API key |
-| `VITE_RAZORPAY_KEY_ID` | Razorpay frontend key ID |
+| `VITE_FIREBASE_APIKEY` | Firebase web API key used by Firebase Authentication |
+| `VITE_GEOAPIKEY` | Geoapify key used for address search and reverse geocoding |
+| `VITE_RAZORPAY_KEY_ID` | Public Razorpay key ID used by Checkout |
 
-### External Service Configuration
+> Vite exposes variables prefixed with `VITE_` to browser code. Never put private API secrets, database credentials, JWT secrets, Gmail refresh tokens, or Razorpay secret keys in frontend environment variables.
 
-- **MongoDB:** Configure your MongoDB connection string.
-- **Firebase:** Configure your Firebase project and authentication settings.
-- **Cloudinary:** Add your Cloudinary credentials for image uploads.
-- **Razorpay:** Configure your Razorpay API keys for online payments.
-- **Geoapify:** Configure your API key for location and map-related services.
-- **Nodemailer:** Configure your email credentials for OTP delivery.
+## API Route Groups
 
-**Important Security Notes:**
-
-- Never commit actual `.env` files to GitHub.
-- Never expose private API keys or payment secrets.
-- Keep frontend and backend environment variables in their respective directories.
-- Only expose frontend credentials that are intended to be public browser configuration values.
-
----
-
-## 🔄 Real-Time Functionality
-
-Mealora uses Socket.IO to enable real-time communication between customers, restaurant owners, and delivery partners.
-
-### Live Location Tracking
-
-- Delivery partners share their current geographical coordinates using browser geolocation.
-- Location updates are sent to the backend through Socket.IO.
-- The backend handles real-time location communication.
-- Customers can view the delivery partner's location on an interactive map.
-
-### Real-Time Order Notifications
-
-- Restaurant owners receive notifications when customers place new orders.
-- Delivery partners receive available delivery assignments.
-- Delivery partners can accept delivery requests through their dashboard.
-- Order updates are communicated through real-time events.
-
-### Interactive Maps
-
-Mealora integrates React Leaflet, Leaflet, Geoapify, and OpenStreetMap to provide map-based location functionality.
-
----
-
-## 💳 Payment Integration
-
-Mealora integrates Razorpay to support online payments.
-
-### Cash on Delivery (COD)
-
-Customers can place orders and pay when their food is delivered.
-
-### Online Payment
-
-Customers can make payments through Razorpay Checkout.
-
-The backend verifies Razorpay payment details before marking an online order as paid.
-
----
-
-## 🔒 Authentication and Security
-
-Mealora implements authentication and security features to protect user accounts and application resources.
-
-- JWT-based authentication.
-- HTTP-only cookies for storing authentication tokens.
-- Password hashing using bcryptjs.
-- Protected backend API routes.
-- Role-based access for different user types.
-- Google authentication using Firebase.
-- OTP verification for password reset.
-- Environment variables for sensitive configuration.
-
----
-
-## 📡 API Routes
-
-The backend exposes the following API route groups:
-
-| Route | Description |
+| Base route | Purpose |
 |---|---|
-| `/api/auth` | User registration, login, logout, Google authentication and password reset |
-| `/api/user` | User information and location management |
-| `/api/shop` | Restaurant creation, updating and retrieval |
-| `/api/item` | Food item management, searching and ratings |
-| `/api/order` | Order placement, payments, assignments and delivery management |
+| `/api/auth` | Sign up, sign in, sign out, Google sign-in, and password-reset OTP flow |
+| `/api/email` | Protected Gmail OAuth authorization and public Google OAuth callback |
+| `/api/user` | Current-user information and location updates |
+| `/api/shop` | Create/update a restaurant, fetch owner restaurant, and list restaurants by city |
+| `/api/item` | Add/edit/delete items, item lookup/search, city/shop menus, and ratings |
+| `/api/order` | Place orders, verify payments, list orders, update statuses, delivery assignments, and delivery OTP flow |
 
----
+## Real-Time Communication
 
-## 🚀 Future Improvements
+Mealora uses Socket.IO for live application events. The backend maintains socket identity and location information for connected users. The frontend connects to the backend Socket.IO server and emits the signed-in user's identity. Events support order notifications, status changes, delivery assignment updates, and delivery-partner location tracking.
 
-Some planned improvements for Mealora include:
+## Order and Payment Flow
 
-- Advanced order analytics and reporting.
-- Enhanced restaurant discovery and filtering.
-- Improved delivery route optimization.
-- Push notifications.
-- More advanced order management features.
-- Performance improvements.
-- Additional automated testing.
+### Cash on Delivery
 
----
+1. The customer submits the cart and delivery address.
+2. The backend groups order items by restaurant and creates an order.
+3. Restaurant owners are notified through Socket.IO when connected.
+4. The owner updates the order status.
+5. A delivery assignment is broadcast to nearby available delivery partners when the order moves to the delivery stage.
+6. The delivery partner accepts the assignment and updates their location.
+7. The customer receives a delivery OTP by email; the delivery partner enters it to complete delivery.
 
-## 👨‍💻 Author
+### Razorpay Online Payment
+
+1. The customer starts checkout.
+2. The backend creates a Razorpay order and a Mealora order record.
+3. Razorpay Checkout collects payment details.
+4. The frontend sends the Razorpay payment ID and Mealora order ID to the backend.
+5. The backend fetches the payment from Razorpay and checks whether it is captured before marking the order as paid.
+
+## Security and Production Readiness Notes
+
+- Keep `.env` files out of Git and out of public project archives.
+- Use strong, unique secrets for JWT signing, Gmail OAuth admin access, and Gmail token encryption.
+- Keep the Gmail encryption key backed up and stable; losing it makes the stored Gmail refresh token unreadable.
+- Use HTTPS for deployed authentication cookies and OAuth callbacks.
+- The frontend currently prevents rapid repeated checkout clicks, but backend idempotency is still needed to guarantee duplicate-order prevention across retries, tabs, and network failures.
+- Before production use, enforce role and resource ownership checks on order status updates, delivery OTP endpoints, order details, payment verification, and delivery assignment acceptance.
+- Recalculate item prices, quantities, delivery fees, and totals on the server from trusted database records; do not trust the client's submitted total or item prices.
+- Add request validation, rate limiting for authentication/OTP endpoints, upload file type/size validation, and automated tests.
+
+## Available Scripts
+
+### Backend (`backend/`)
+
+```bash
+npm run dev
+```
+
+Runs the API using Nodemon. The current backend `package.json` does not define a separate `start`, test, or lint script.
+
+### Frontend (`frontend/`)
+
+```bash
+npm run dev
+npm run build
+npm run lint
+npm run preview
+```
+
+- `dev`: starts the Vite development server.
+- `build`: creates a production frontend build.
+- `lint`: runs ESLint.
+- `preview`: previews the built frontend locally.
+
+## Future Improvements
+
+- Add backend authorization and resource-ownership enforcement for every protected operation.
+- Implement server-side price calculation and order idempotency.
+- Add automated unit, integration, and end-to-end tests.
+- Add pagination and stronger search/filtering for restaurants and menu items.
+- Improve monitoring, structured logging, and error handling.
+- Move frontend backend URLs into environment-based configuration.
+- Add production deployment scripts and health checks.
+
+## Author
 
 **Vishal Kumar**
 
-- GitHub: [Your GitHub Profile](https://github.com/vishalrathor001)
+- GitHub: https://github.com/vishalrathor001
+
+## Support
+
+If you find this project useful, consider giving the repository a star.
 
 ---
 
-## ⭐ Support
-
-If you find this project interesting, consider giving it a ⭐ on GitHub.
-
-Your support is appreciated!
-
----
-
-<p align="center">
-  Built with ❤️ using the MERN Stack.
-</p>
+Built with love and care using the MERN stack.
