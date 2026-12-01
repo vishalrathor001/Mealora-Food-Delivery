@@ -1,49 +1,68 @@
 
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 import dotenv from "dotenv";
 
 dotenv.config();
 
-const transporter = nodemailer.createTransport({
-    service: "Gmail",
-    auth: {
-        user: process.env.EMAIL,
-        pass: process.env.PASS,
-    },
-    connectionTimeout: 15000,
-    greetingTimeout: 15000,
-    socketTimeout: 15000,
-});
+const resend = new Resend(process.env.RESEND_API_KEY);
+
+const FROM_EMAIL = "Mealora <onboarding@resend.dev>";
 
 export const sendOtpMail = async (to, otp) => {
-    await transporter.sendMail({
-        from: process.env.EMAIL,
-        to,
-        subject: "Reset Your Password",
-        html: `<p>Your OTP for password reset is <b>${otp}</b>. It expires in 5 minutes.</p>`,
-    });
+    try {
+        const { data, error } = await resend.emails.send({
+            from: FROM_EMAIL,
+            to: [to],
+            subject: "Reset Your Password",
+            html: `
+                <p>Your OTP for password reset is
+                <b>${otp}</b>.</p>
+                <p>It expires in 5 minutes.</p>
+            `
+        });
+
+        if (error) {
+            throw new Error(error.message);
+        }
+
+        console.log("Password reset email sent:", data?.id);
+        return data;
+
+    } catch (error) {
+        console.error("Password OTP email error:", error);
+        throw error;
+    }
 };
 
 export const sendDeliveryOtpMail = async (user, otp) => {
-    console.log("STEP 5: Attempting to send delivery OTP email");
-
     try {
         if (!user?.email) {
             throw new Error("Customer email address not found");
         }
 
-        const info = await transporter.sendMail({
-            from: process.env.EMAIL,
-            to: user.email,
-            subject: "Delivery OTP",
-            html: `<p>Your OTP for delivery is <b>${otp}</b>. It expires in 5 minutes.</p>`,
+        const { data, error } = await resend.emails.send({
+            from: FROM_EMAIL,
+            to: [user.email],
+            subject: "Mealora Delivery Verification OTP",
+            html: `
+                <h2>Mealora Delivery Verification</h2>
+                <p>Your delivery verification OTP is
+                <b>${otp}</b>.</p>
+                <p>This OTP expires in 5 minutes.</p>
+                <p>Please share this OTP with the delivery partner
+                only after receiving your order.</p>
+            `
         });
 
-        console.log("STEP 6: Email sending completed", info.messageId);
+        if (error) {
+            throw new Error(error.message);
+        }
 
-        return info;
+        console.log("Delivery OTP email sent:", data?.id);
+        return data;
+
     } catch (error) {
-        console.error("DELIVERY EMAIL ERROR:", error);
+        console.error("Delivery OTP email error:", error);
         throw error;
     }
 };
