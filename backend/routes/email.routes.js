@@ -22,12 +22,17 @@ emailRouter.get("/oauth2callback", async (req, res) => {
 
         const tokens = await exchangeCodeForTokens(code);
 
-        console.log("Gmail OAuth tokens received.");
-        console.log("Refresh token available:", Boolean(tokens.refresh_token));
+        if (!tokens.refresh_token) {
+            return res.status(400).send(
+                "Refresh token missing. Please authorize again."
+            );
+        }
 
-        res.send(
-            "Gmail authorization successful. Check your backend logs for the refresh-token status."
-        );
+        res.send(`
+            <h2>Gmail authorization successful</h2>
+            <p>Copy the refresh token below and save it in Render.</p>
+            <textarea rows="5" cols="80" readonly>${tokens.refresh_token}</textarea>
+        `);
     } catch (error) {
         console.error("Gmail OAuth callback error:", error);
         res.status(500).send("Gmail authorization failed.");
