@@ -28,11 +28,7 @@ emailRouter.get("/oauth2callback", async (req, res) => {
             );
         }
 
-        res.send(`
-            <h2>Gmail authorization successful</h2>
-            <p>Copy the refresh token below and save it in Render.</p>
-            <textarea rows="5" cols="80" readonly>${tokens.refresh_token}</textarea>
-        `);
+        res.send("Gmail authorization successful. Your credentials are configured.");
     } catch (error) {
         console.error("Gmail OAuth callback error:", error);
         res.status(500).send("Gmail authorization failed.");
