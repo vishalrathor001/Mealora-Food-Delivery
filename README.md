@@ -9,11 +9,15 @@ A full-stack food delivery application built with the MERN stack. Mealora connec
 
 ## Screenshots
 
-The screenshots are stored in `frontend/docs/screenshots/`.
 
-- Customer dashboard: `frontend/docs/screenshots/customer-dashboard.png`
-- Restaurant owner dashboard: `frontend/docs/screenshots/owner-dashboard.png`
-- Live order tracking: `frontend/docs/screenshots/order-tracking.png`
+### Customer Dashboard
+![Customer Dashboard](frontend/docs/screenshots/customer-dashboard.png)
+
+### Restaurant Owner Dashboard
+![Restaurant Owner Dashboard](frontend/docs/screenshots/owner-dashboard.png)
+
+### Live Order Tracking
+![Live Order Tracking](frontend/docs/screenshots/order-tracking.png)
 
 ## Features
 
