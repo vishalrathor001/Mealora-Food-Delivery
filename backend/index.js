@@ -4,6 +4,7 @@ dotenv.config()
 import connectDb from "./config/db.js"
 import cookieParser from "cookie-parser"
 import authRouter from "./routes/auth.routes.js"
+import emailRouter from "./routes/email.routes.js"
 import cors from "cors"
 import userRouter from "./routes/user.routes.js"
 
@@ -52,6 +53,7 @@ app.use(
 app.use(express.json())
 app.use(cookieParser())
 app.use("/api/auth",authRouter)
+app.use("/api/email", emailRouter)
 app.use("/api/user",userRouter)
 app.use("/api/shop",shopRouter)
 app.use("/api/item",itemRouter)
