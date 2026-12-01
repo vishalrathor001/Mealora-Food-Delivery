@@ -14,6 +14,7 @@ import orderRouter from "./routes/order.routes.js"
 import http from "http"
 import { Server } from "socket.io"
 import { socketHandler } from "./socketHandler.js"
+import { initializeGmailAuth } from "./utils/gmail.js";
 
 const app=express()
 const server=http.createServer(app)
@@ -60,8 +61,21 @@ app.use("/api/item",itemRouter)
 app.use("/api/order",orderRouter)
 
 socketHandler(io)
-server.listen(port,()=>{
-    connectDb()
-    console.log(`server started at ${port}`)
-})
+
+const startServer = async () => {
+    try {
+        await connectDb();
+
+        await initializeGmailAuth();
+
+        server.listen(port, () => {
+            console.log(`server started at ${port}`);
+        });
+    } catch (error) {
+        console.error("Server startup failed:", error.message);
+        process.exit(1);
+    }
+};
+
+startServer();
 
